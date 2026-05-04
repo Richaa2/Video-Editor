@@ -130,9 +130,16 @@ class FFmpegVideoProcessor {
                 append(" -vf \"${filters.joinToString(",")}\"")
             }
 
-            append(" -c:v h264_mediacodec")
-            append(" -b:v 8M")
-            append(" -c:a copy")
+            append(" -map 0:v:0")
+
+            append(" -c:v libopenh264")
+            append(" -b:v 4M")
+            append(" -profile:v main")
+            append(" -pix_fmt yuv420p")
+            append(" -movflags +faststart")
+
+            append(" -map 0:a? -c:a copy")
+
             append(" -y")
             append(" \"$outputPath\"")
         }
